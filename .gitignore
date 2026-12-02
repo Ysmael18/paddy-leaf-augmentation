@@ -1,0 +1,9 @@
+.venv/
+data_raw/
+cache/
+__pycache__/
+*.pyc
+*.zip
+*_log.txt
+nohup.out
+.ipynb_checkpoints/

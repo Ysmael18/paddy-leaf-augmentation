@@ -1,0 +1,46 @@
+18 runs loaded (val), 1 seed(s)
+
+Macro F1 / accuracy / training time per condition:
+ frac                 strategy  f1_mean  f1_sd  acc_mean  train_sec  n_seeds
+ 0.10                  A0 none   0.6672    NaN    0.7074   186.5532        1
+ 0.10             A1 geometric   0.5255    NaN    0.6056   279.0188        1
+ 0.10           A2 photometric   0.6539    NaN    0.7036   217.3132        1
+ 0.10            A3 noise+blur   0.6774    NaN    0.7138   236.3030        1
+ 0.10 A4 geometric+photometric   0.4819    NaN    0.5666   198.2246        1
+ 0.10   A5 RandAugment+erasing   0.6353    NaN    0.6799   209.2578        1
+ 0.25                  A0 none   0.8354    NaN    0.8534   415.8974        1
+ 0.25             A1 geometric   0.7243    NaN    0.7593   392.5848        1
+ 0.25           A2 photometric   0.8089    NaN    0.8374   375.6357        1
+ 0.25            A3 noise+blur   0.8264    NaN    0.8502   360.5914        1
+ 0.25 A4 geometric+photometric   0.5851    NaN    0.6562   371.2815        1
+ 0.25   A5 RandAugment+erasing   0.8017    NaN    0.8316   351.7640        1
+ 1.00                  A0 none   0.9415    NaN    0.9488  1281.7635        1
+ 1.00             A1 geometric   0.8873    NaN    0.9008  1303.2042        1
+ 1.00           A2 photometric   0.9451    NaN    0.9507  1335.5002        1
+ 1.00            A3 noise+blur   0.9516    NaN    0.9571  1329.4930        1
+ 1.00 A4 geometric+photometric   0.8374    NaN    0.8579  1370.1341        1
+ 1.00   A5 RandAugment+erasing   0.9466    NaN    0.9501  1364.1279        1
+
+Macro-F1 gain over A0 baseline, by training size (H2: larger gain at smaller sizes?):
+frac                        0.10    0.25    1.00
+strategy                                        
+A1 geometric             -0.1416 -0.1111 -0.0542
+A2 photometric           -0.0133 -0.0265  0.0035
+A3 noise+blur             0.0102 -0.0090  0.0100
+A4 geometric+photometric -0.1853 -0.2503 -0.1041
+A5 RandAugment+erasing   -0.0319 -0.0337  0.0051
+
+Strategies whose gain is larger at 10% than at 100%: ['A3 noise+blur']
+
+Only one seed: significance tests (H0/H1) cannot be run. Report effect sizes only.
+
+Best-epoch check (high share at the last epochs means training was cut short):
+                aug  mean_best_epoch  share_best_at_last_two_epochs  n_runs
+              color            5.000                          1.000       3
+          geometric            5.000                          1.000       3
+    geometric_color            5.000                          1.000       3
+         noise_blur            5.000                          1.000       3
+               none            4.333                          0.667       3
+randaugment_erasing            5.000                          1.000       3
+
+Figures saved in results/figures/

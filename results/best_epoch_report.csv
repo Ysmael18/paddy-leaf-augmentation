@@ -1,0 +1,7 @@
+aug,mean_best_epoch,share_best_at_last_two_epochs,n_runs
+color,5.0,1.0,3
+geometric,5.0,1.0,3
+geometric_color,5.0,1.0,3
+noise_blur,5.0,1.0,3
+none,4.333333333333333,0.6666666666666666,3
+randaugment_erasing,5.0,1.0,3

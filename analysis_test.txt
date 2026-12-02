@@ -1,0 +1,93 @@
+18 runs loaded (test), 1 seed(s)
+
+Macro F1 / accuracy / training time per condition:
+ frac                 strategy  f1_mean  f1_sd  acc_mean  train_sec  n_seeds
+ 0.10                  A0 none   0.6542    NaN    0.6933   186.5532        1
+ 0.10             A1 geometric   0.5124    NaN    0.5942   279.0188        1
+ 0.10           A2 photometric   0.6672    NaN    0.7035   217.3132        1
+ 0.10            A3 noise+blur   0.6829    NaN    0.7067   236.3030        1
+ 0.10 A4 geometric+photometric   0.4742    NaN    0.5604   198.2246        1
+ 0.10   A5 RandAugment+erasing   0.6397    NaN    0.6773   209.2578        1
+ 0.25                  A0 none   0.8321    NaN    0.8479   415.8974        1
+ 0.25             A1 geometric   0.7092    NaN    0.7553   392.5848        1
+ 0.25           A2 photometric   0.8175    NaN    0.8371   375.6357        1
+ 0.25            A3 noise+blur   0.8497    NaN    0.8658   360.5914        1
+ 0.25 A4 geometric+photometric   0.5943    NaN    0.6607   371.2815        1
+ 0.25   A5 RandAugment+erasing   0.8092    NaN    0.8313   351.7640        1
+ 1.00                  A0 none   0.9594    NaN    0.9636  1281.7635        1
+ 1.00             A1 geometric   0.9008    NaN    0.9080  1303.2042        1
+ 1.00           A2 photometric   0.9502    NaN    0.9559  1335.5002        1
+ 1.00            A3 noise+blur   0.9506    NaN    0.9540  1329.4930        1
+ 1.00 A4 geometric+photometric   0.8332    NaN    0.8498  1370.1341        1
+ 1.00   A5 RandAugment+erasing   0.9515    NaN    0.9572  1364.1279        1
+
+Macro-F1 gain over A0 baseline, by training size (H2: larger gain at smaller sizes?):
+frac                        0.10    0.25    1.00
+strategy                                        
+A1 geometric             -0.1417 -0.1229 -0.0587
+A2 photometric            0.0130 -0.0146 -0.0092
+A3 noise+blur             0.0288  0.0176 -0.0088
+A4 geometric+photometric -0.1800 -0.2378 -0.1262
+A5 RandAugment+erasing   -0.0144 -0.0229 -0.0080
+
+Strategies whose gain is larger at 10% than at 100%: ['A2 photometric', 'A3 noise+blur']
+
+Only one seed: significance tests (H0/H1) cannot be run. Report effect sizes only.
+
+Bootstrap 95% CI (over test images) of macro-F1 gain vs A0:
+ frac                 aug                 strategy    gain  ci_low  ci_high
+ 0.10           geometric             A1 geometric -0.1417 -0.1727  -0.1097
+ 0.10               color           A2 photometric  0.0130 -0.0098   0.0368
+ 0.10          noise_blur            A3 noise+blur  0.0288  0.0051   0.0529
+ 0.10     geometric_color A4 geometric+photometric -0.1800 -0.2125  -0.1478
+ 0.10 randaugment_erasing   A5 RandAugment+erasing -0.0144 -0.0368   0.0100
+ 0.25           geometric             A1 geometric -0.1229 -0.1472  -0.0978
+ 0.25               color           A2 photometric -0.0146 -0.0335   0.0024
+ 0.25          noise_blur            A3 noise+blur  0.0176  0.0014   0.0338
+ 0.25     geometric_color A4 geometric+photometric -0.2378 -0.2682  -0.2092
+ 0.25 randaugment_erasing   A5 RandAugment+erasing -0.0229 -0.0410  -0.0035
+ 1.00           geometric             A1 geometric -0.0587 -0.0757  -0.0428
+ 1.00               color           A2 photometric -0.0092 -0.0203   0.0017
+ 1.00          noise_blur            A3 noise+blur -0.0088 -0.0189   0.0018
+ 1.00     geometric_color A4 geometric+photometric -0.1262 -0.1473  -0.1066
+ 1.00 randaugment_erasing   A5 RandAugment+erasing -0.0080 -0.0177   0.0028
+
+Average per-class F1 gain over A0 (all strategies and sizes):
+cls
+dead_heart                 -0.0068
+bacterial_panicle_blight   -0.0116
+normal                     -0.0240
+hispa                      -0.0473
+blast                      -0.0529
+tungro                     -0.0608
+brown_spot                 -0.0728
+downy_mildew               -0.0788
+bacterial_leaf_blight      -0.1122
+bacterial_leaf_streak      -0.1233
+
+Best strategy at 100% data: A5 RandAugment+erasing
+
+Most frequent confusions, A0 baseline (true -> predicted):
+  hispa -> normal: 7 (2.9% of hispa)
+  bacterial_leaf_blight -> normal: 3 (4.2% of bacterial_leaf_blight)
+  brown_spot -> normal: 3 (2.1% of brown_spot)
+  brown_spot -> hispa: 3 (2.1% of brown_spot)
+  bacterial_leaf_streak -> brown_spot: 2 (3.5% of bacterial_leaf_streak)
+
+Most frequent confusions, A5 RandAugment+erasing (true -> predicted):
+  downy_mildew -> blast: 6 (6.5% of downy_mildew)
+  hispa -> normal: 5 (2.1% of hispa)
+  hispa -> tungro: 4 (1.7% of hispa)
+  brown_spot -> blast: 3 (2.1% of brown_spot)
+  tungro -> hispa: 3 (1.8% of tungro)
+
+Best-epoch check (high share at the last epochs means training was cut short):
+                aug  mean_best_epoch  share_best_at_last_two_epochs  n_runs
+              color            5.000                          1.000       3
+          geometric            5.000                          1.000       3
+    geometric_color            5.000                          1.000       3
+         noise_blur            5.000                          1.000       3
+               none            4.333                          0.667       3
+randaugment_erasing            5.000                          1.000       3
+
+Figures saved in results/figures/
